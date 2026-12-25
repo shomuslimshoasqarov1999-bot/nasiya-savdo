@@ -1,5 +1,5 @@
 // Faqat ilovaning o'z fayllari keshlanadi. Serverdan kelgan hisob hech qachon keshga tushmaydi.
-const CACHE = 'savdo-68e0a980a5', here = (p) => new URL(p, self.registration.scope).href;
+const CACHE = 'savdo-19cabd6919', here = (p) => new URL(p, self.registration.scope).href;
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['aloqa-yoq.html', 'ikonka-192.png'].map(here)))));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x.startsWith('savdo-') && x !== CACHE).map((x) => caches.delete(x))))));
 self.addEventListener('message', (e) => { if (e.data === 'yangila') self.skipWaiting(); });
